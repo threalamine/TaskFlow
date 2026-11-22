@@ -1,13 +1,16 @@
 const List = require('../models/List');
 const Task = require('../models/Task');
 const {
-    findOwnedProject,
+    findAccessibleProject,
     findListInProject,
 } = require('../utils/projectAccess');
 const createError = require('../utils/createError');
 
 const createList = async (req, res) => {
-    const project = await findOwnedProject(req.params.projectId, req.user._id);
+    const project = await findAccessibleProject(
+        req.params.projectId,
+        req.user._id
+    );
     const { title } = req.body || {};
 
     const position = await List.countDocuments({ project: project._id });
@@ -18,7 +21,10 @@ const createList = async (req, res) => {
 };
 
 const getLists = async (req, res) => {
-    const project = await findOwnedProject(req.params.projectId, req.user._id);
+    const project = await findAccessibleProject(
+        req.params.projectId,
+        req.user._id
+    );
 
     const lists = await List.find({ project: project._id }).sort({ position: 1 });
 
@@ -26,7 +32,10 @@ const getLists = async (req, res) => {
 };
 
 const updateList = async (req, res) => {
-    const project = await findOwnedProject(req.params.projectId, req.user._id);
+    const project = await findAccessibleProject(
+        req.params.projectId,
+        req.user._id
+    );
     const list = await findListInProject(req.params.id, project._id);
     const { title, position } = req.body || {};
 
@@ -70,7 +79,10 @@ const updateList = async (req, res) => {
 };
 
 const deleteList = async (req, res) => {
-    const project = await findOwnedProject(req.params.projectId, req.user._id);
+    const project = await findAccessibleProject(
+        req.params.projectId,
+        req.user._id
+    );
     const list = await findListInProject(req.params.id, project._id);
 
     await Task.deleteMany({ list: list._id });

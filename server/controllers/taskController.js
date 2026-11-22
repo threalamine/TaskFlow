@@ -1,6 +1,6 @@
 const Task = require('../models/Task');
 const {
-    findOwnedProject,
+    findAccessibleProject,
     findListInProject,
 } = require('../utils/projectAccess');
 const createError = require('../utils/createError');
@@ -78,7 +78,10 @@ const moveTask = async (task, targetListId, requestedPosition) => {
 };
 
 const createTask = async (req, res) => {
-    const project = await findOwnedProject(req.params.projectId, req.user._id);
+    const project = await findAccessibleProject(
+        req.params.projectId,
+        req.user._id
+    );
     const { title, description, priority, dueDate, list } = req.body || {};
 
     if (typeof list !== 'string') {
@@ -102,7 +105,10 @@ const createTask = async (req, res) => {
 };
 
 const getTasks = async (req, res) => {
-    const project = await findOwnedProject(req.params.projectId, req.user._id);
+    const project = await findAccessibleProject(
+        req.params.projectId,
+        req.user._id
+    );
     const { search, list, priority, completed, dueBefore, dueAfter, sort } =
         req.query;
 
@@ -170,14 +176,20 @@ const getTasks = async (req, res) => {
 };
 
 const getTask = async (req, res) => {
-    const project = await findOwnedProject(req.params.projectId, req.user._id);
+    const project = await findAccessibleProject(
+        req.params.projectId,
+        req.user._id
+    );
     const task = await findTaskInProject(req.params.id, project._id);
 
     res.json({ success: true, data: task });
 };
 
 const updateTask = async (req, res) => {
-    const project = await findOwnedProject(req.params.projectId, req.user._id);
+    const project = await findAccessibleProject(
+        req.params.projectId,
+        req.user._id
+    );
     const task = await findTaskInProject(req.params.id, project._id);
     const { title, description, priority, dueDate, completed, list, position } =
         req.body || {};
@@ -214,7 +226,10 @@ const updateTask = async (req, res) => {
 };
 
 const deleteTask = async (req, res) => {
-    const project = await findOwnedProject(req.params.projectId, req.user._id);
+    const project = await findAccessibleProject(
+        req.params.projectId,
+        req.user._id
+    );
     const task = await findTaskInProject(req.params.id, project._id);
 
     await task.deleteOne();

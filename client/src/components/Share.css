@@ -1,0 +1,120 @@
+.board-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.share-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-stack {
+    display: flex;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--dusk);
+    color: var(--alabaster);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.avatar-stack .avatar {
+    border: 2px solid var(--bg);
+}
+
+.avatar-stack .avatar+.avatar {
+    margin-left: -8px;
+}
+
+.people {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.person-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.person-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.person-email {
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.role-tag {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.add-member {
+    display: flex;
+    gap: 8px;
+}
+
+.add-member input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+.add-member input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.add-member input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.share-hint {
+    margin: 8px 0 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.project-card .card-meta {
+    margin-top: 10px;
+}

@@ -21,6 +21,7 @@ import TaskCard from '../components/TaskCard.jsx';
 import InlineComposer from '../components/InlineComposer.jsx';
 import TaskModal from '../components/TaskModal.jsx';
 import FilterBar from '../components/FilterBar.jsx';
+import ShareControls from '../components/ShareControls.jsx';
 import { fetchProject } from '../api/projects';
 import { fetchLists, createList, updateList, deleteList } from '../api/lists';
 import {
@@ -346,8 +347,13 @@ function Board() {
                 <Link to="/projects" className="back-link">
                     ← Projects
                 </Link>
-                <h1>{project.title}</h1>
-                {project.description && <p>{project.description}</p>}
+                <div className="board-title-row">
+                    <div>
+                        <h1>{project.title}</h1>
+                        {project.description && <p>{project.description}</p>}
+                    </div>
+                    <ShareControls project={project} onProjectChange={setProject} />
+                </div>
             </div>
 
             {(tasks.length > 0 || filtering) && (

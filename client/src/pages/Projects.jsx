@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Topbar from '../components/Topbar.jsx';
 import Modal from '../components/Modal.jsx';
 import ProjectForm from '../components/ProjectForm.jsx';
+import { useAuth } from '../hooks/useAuth';
 import { fetchProjects, deleteProject } from '../api/projects';
 import getErrorMessage from '../utils/getErrorMessage';
 import './Projects.css';
@@ -15,6 +16,8 @@ const formatDate = (iso) =>
     });
 
 function Projects() {
+    const { user } = useAuth();
+
     const [projects, setProjects] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -89,41 +92,66 @@ function Projects() {
     } else {
         content = (
             <div className="project-grid">
-                {projects.map((project) => (
-                    <article className="project-card" key={project._id}>
-                        <span className="project-badge">
-                            {project.title.charAt(0).toUpperCase()}
-                        </span>
+                {projects.map((project) => {
+                    const isOwner = project.owner._id === user.id;
 
-                        <div>
-                            <h2 className="project-title">
-                                <Link className="project-link" to={`/projects/${project._id}`}>
-                                    {project.title}
-                                </Link>
-                            </h2>
-                            {project.description && (
-                                <p className="project-desc">{project.description}</p>
-                            )}
-                        </div>
-
-                        <div className="project-footer">
-                            <span className="project-date">
-                                {formatDate(project.createdAt)}
+                    return (
+                        <article className="project-card" key={project._id}>
+                            <span className="project-badge">
+                                {project.title.charAt(0).toUpperCase()}
                             </span>
-                            <div className="project-actions">
-                                <button className="text-btn" onClick={() => openEdit(project)}>
-                                    Edit
-                                </button>
-                                <button
-                                    className="text-btn danger"
-                                    onClick={() => askDelete(project)}
-                                >
-                                    Delete
-                                </button>
+
+                            <div>
+                                <h2 className="project-title">
+                                    <Link
+                                        className="project-link"
+                                        to={`/projects/${project._id}`}
+                                    >
+                                        {project.title}
+                                    </Link>
+                                </h2>
+                                {project.description && (
+                                    <p className="project-desc">{project.description}</p>
+                                )}
+
+                                {!isOwner && (
+                                    <div className="card-meta">
+                                        <span className="chip">Shared by {project.owner.name}</span>
+                                    </div>
+                                )}
+                                {isOwner && project.members.length > 0 && (
+                                    <div className="card-meta">
+                                        <span className="chip">
+                                            Shared with {project.members.length}
+                                        </span>
+                                    </div>
+                                )}
                             </div>
-                        </div>
-                    </article>
-                ))}
+
+                            <div className="project-footer">
+                                <span className="project-date">
+                                    {formatDate(project.createdAt)}
+                                </span>
+                                {isOwner && (
+                                    <div className="project-actions">
+                                        <button
+                                            className="text-btn"
+                                            onClick={() => openEdit(project)}
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            className="text-btn danger"
+                                            onClick={() => askDelete(project)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        </article>
+                    );
+                })}
             </div>
         );
     }
