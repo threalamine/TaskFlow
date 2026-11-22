@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Modal from './Modal.jsx';
+import Comments from './Comments.jsx';
 import getErrorMessage from '../utils/getErrorMessage';
 import { toDateInputValue } from '../utils/dates';
 
@@ -114,6 +115,8 @@ function TaskForm({ task, onSave, onDelete, onCancel }) {
                 />
                 Mark as done
             </label>
+
+            <Comments taskId={task._id} />
 
             <div className="modal-actions split">
                 {confirming ? (

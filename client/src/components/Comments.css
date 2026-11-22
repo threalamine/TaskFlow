@@ -1,0 +1,124 @@
+.comments {
+    margin: 4px 0 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.comments-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.comments-empty {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 220px;
+    margin: 0 0 14px;
+    padding: 0 4px 0 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.comment {
+    display: flex;
+    gap: 10px;
+}
+
+.comment .avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+}
+
+.comment-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.comment-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.comment-author {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.comment-time {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.comment-head .text-btn {
+    margin-left: auto;
+    opacity: 0;
+}
+
+.comment:hover .text-btn,
+.comment:focus-within .text-btn {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .comment-head .text-btn {
+        opacity: 1;
+    }
+}
+
+.comment-text {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-form textarea {
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    resize: vertical;
+    transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.comment-form textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.comment-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.comment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.comment-hint {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}

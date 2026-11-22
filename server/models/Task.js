@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const Comment = require('./Comment');
 
 const taskSchema = new mongoose.Schema(
     {
@@ -50,5 +51,14 @@ const taskSchema = new mongoose.Schema(
 
 taskSchema.index({ list: 1, position: 1 });
 taskSchema.index({ project: 1 });
+
+taskSchema.pre('deleteOne', { document: true, query: false }, async function () {
+    await Comment.deleteMany({ task: this._id });
+});
+
+taskSchema.pre('deleteMany', { document: false, query: true }, async function () {
+    const taskIds = await this.model.distinct('_id', this.getFilter());
+    await Comment.deleteMany({ task: { $in: taskIds } });
+});
 
 module.exports = mongoose.model('Task', taskSchema);
