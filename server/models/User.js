@@ -21,7 +21,12 @@ const userSchema = new mongoose.Schema(
         password: {
             type: String,
             required: [true, 'Password is required'],
-            minlength: 6,
+            minlength: [8, 'Password must be at least 8 characters'],
+            maxlength: [72, 'Password cannot exceed 72 characters'],
+            validate: {
+                validator: (value) => /[A-Za-z]/.test(value) && /\d/.test(value),
+                message: 'Password must contain at least one letter and one number',
+            },
             select: false,
         },
     },

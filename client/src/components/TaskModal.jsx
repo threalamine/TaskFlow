@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Modal from './Modal.jsx';
+import Attachments from './Attachments.jsx';
 import Comments from './Comments.jsx';
 import getErrorMessage from '../utils/getErrorMessage';
 import { toDateInputValue } from '../utils/dates';
@@ -115,6 +116,8 @@ function TaskForm({ task, onSave, onDelete, onCancel }) {
                 />
                 Mark as done
             </label>
+
+            <Attachments taskId={task._id} />
 
             <Comments taskId={task._id} />
 

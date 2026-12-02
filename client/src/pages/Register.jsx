@@ -4,6 +4,8 @@ import { useAuth } from '../hooks/useAuth';
 import getErrorMessage from '../utils/getErrorMessage';
 import './Auth.css';
 
+const PASSWORD_RULE = /^(?=.*[A-Za-z])(?=.*\d).{8,72}$/;
+
 function Register() {
     const { register } = useAuth();
     const navigate = useNavigate();
@@ -19,6 +21,14 @@ function Register() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
+
+        if (!PASSWORD_RULE.test(form.password)) {
+            setError(
+                'Password must be 8 to 72 characters, with at least one letter and one number'
+            );
+            return;
+        }
+
         setSubmitting(true);
 
         try {
@@ -80,9 +90,10 @@ function Register() {
                         id="password"
                         name="password"
                         type="password"
-                        placeholder="At least 6 characters"
+                        placeholder="8+ characters, a letter and a number"
                         autoComplete="new-password"
-                        minLength={6}
+                        minLength={8}
+                        maxLength={72}
                         value={form.password}
                         onChange={handleChange}
                         required

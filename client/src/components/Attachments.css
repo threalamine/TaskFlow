@@ -1,0 +1,125 @@
+.attachments {
+    margin: 4px 0 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.attachments-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.attachments-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.attachments-head .ghost-btn {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+}
+
+.attachments-head .ghost-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.attachments-empty {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.upload-status {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.upload-bar {
+    height: 6px;
+    overflow: hidden;
+    background: var(--bg);
+    border-radius: 999px;
+}
+
+.upload-bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width var(--ease);
+}
+
+.upload-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.attachment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.attachment {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    background: var(--bg);
+    border-radius: 12px;
+}
+
+.attachment-thumb {
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.attachment-thumb img {
+    display: block;
+    width: 100%;
+    height: 96px;
+    object-fit: cover;
+    transition: transform var(--ease);
+}
+
+.attachment-thumb:hover img {
+    transform: scale(1.04);
+}
+
+.attachment-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.attachment-name {
+    overflow: hidden;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.attachment-meta {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.attachment .text-btn {
+    align-self: flex-start;
+    margin-left: -10px;
+}

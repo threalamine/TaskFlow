@@ -36,6 +36,32 @@ const errorHandler = (err, req, res, next) => {
         message = 'Token expired';
     }
 
+    if (err.name === 'MulterError') {
+        statusCode = 400;
+        message =
+            err.code === 'LIMIT_FILE_SIZE'
+                ? 'File is too large (maximum 5 MB)'
+                : 'Invalid file upload';
+    }
+
+    if (err.type === 'entity.parse.failed') {
+        statusCode = 400;
+        message = 'Invalid JSON in request body';
+    }
+
+    if (err.type === 'entity.too.large') {
+        statusCode = 413;
+        message = 'Request body is too large';
+    }
+
+    if (statusCode === 500) {
+        console.error(err);
+
+        if (process.env.NODE_ENV === 'production') {
+            message = 'Something went wrong on the server';
+        }
+    }
+
     res.status(statusCode).json({
         success: false,
         message,
