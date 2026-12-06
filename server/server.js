@@ -34,7 +34,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 if (isProduction) {
-  app.set('trust proxy', 1);
+  app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS) || 1);
 }
 
 app.use(morgan(isProduction ? 'combined' : 'dev'));
